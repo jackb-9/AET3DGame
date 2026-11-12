@@ -71,8 +71,13 @@ public class IsometricMouseCombat : MonoBehaviour
         Vector3 origin = aimPivot.position;
         Vector3 spawn = muzzle.position;
         float length = Vector3.Distance(origin, spawn);
-        if (IsometricBullet.FindHit(origin, direction, length, bulletRadius, transform, out RaycastHit hit))
+        if (IsometricBullet.FindHit(origin, direction, length, bulletRadius, transform, out RaycastHit hit, out Collider hitCollider))
         {
+            // A target inside the barrel's reach is still a valid shot, rather than an invulnerable obstruction.
+            EnemyHealth enemy = hitCollider.GetComponentInParent<EnemyHealth>();
+            if (enemy) enemy.TakeDamage(1);
+            LastShotDirection = direction;
+            ShotsFired++;
             IsometricBullet.ShowImpact(hit.point, hit.normal, bulletPrefab.GetComponent<Renderer>().sharedMaterial);
             return;
         }
@@ -113,4 +118,5 @@ public class IsometricMouseCombat : MonoBehaviour
         GUI.DrawTexture(new Rect(p.x - 1, p.y - 1, 2, 2), white);
     }
 }
+
 

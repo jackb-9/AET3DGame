@@ -1,0 +1,33 @@
+OFFICE GAUNTLET
+
+Open Assets > Scenes > Office Gauntlet and press Play.
+
+Your existing First Level was saved and used as the source. Its layout and tutorial section are retained at the start of the new scene. Continue east beyond the existing raised platform to enter the new operations wing. The original First Level remains a separate scene.
+
+THE FOUR AREAS
+01 Reception: one wave, three enemies.
+02 Open Office: two waves, seven enemies; desks provide cover.
+03 Records: two waves, eight enemies; shelving creates narrower firing lanes.
+04 Boardroom: three waves, ten enemies, finishing with a six-hit supervisor.
+
+There are 28 enemies across the four new encounters, in addition to the original tutorial target. Red capsules chase you. Blue-grey sentries shoot after showing a short red aiming line. The supervisor both moves and shoots.
+
+Doors lock once you enter an encounter. Clear all waves to open the exit. Green door indicators show the route forward. You have five health; health refills after each encounter. Losing all health returns you to that area's checkpoint and restarts that area. Previously cleared rooms stay cleared.
+
+WASD moves, mouse aims, left-click fires, Control dashes, Space jumps, and Escape pauses. Existing Shift/crouch behavior is unchanged.
+
+FINAL ITEM ROOM
+The final room is accessible after all four encounters. The desk has an empty brass display tray. Office Gauntlet Expansion > 05 - Item Room > Item Spawn Point - assign reward later is the intended attachment point. No item, inventory effect, or next-floor transition has been chosen yet.
+
+EDITING
+Each numbered room under Office Gauntlet Expansion has an Office Encounter component. Edit its Waves array, enemy prefab references, or enemy spawn transforms to change the fights. Enemy prefabs are in Assets > OfficeGauntlet > Prefabs. Office Player Vitals on Player controls maximum health and hit immunity time.
+
+The new scene also keeps the existing perspective camera, crosshair-image support, movement and dash controls. In the copy, the original black boundary meshes are hidden to keep the camera view clear; their collision remains. The source scene was not visually changed.
+
+Two shared shooting bugs were fixed: bullets starting inside colliders now retain the correct hit target, and shots that hit an enemy before reaching the muzzle deal damage correctly. Crosshair settings are preserved.
+
+VALIDATION
+Checked all 32 enemy spawn positions, four retry checkpoints, eight waves, enemy AI movement, enemy projectile damage, hit immunity, death/retry behavior, ordered door unlocking, close-range shooting, final-room objectives, and a full physics traversal of the new route. No runtime errors were recorded during the automated run. Difficulty and game feel are ready for your playtesting.
+
+EDITOR NOTE
+During the final refresh, Windows blocked a generated Burst JIT DLL with error 4551. For editor playtesting, Jobs > Burst > Enable Compilation has been turned off so Unity can use its regular managed C# execution. This is an editor optimization setting, not a change to Windows security or the level's gameplay. The Burst loading issue can be investigated separately before performance testing or a release build.

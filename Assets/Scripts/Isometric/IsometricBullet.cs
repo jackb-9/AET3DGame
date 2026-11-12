@@ -25,9 +25,9 @@ public class IsometricBullet : MonoBehaviour
         
         if (!launched) return;
         float step = speed * Mathf.Min(Time.fixedDeltaTime, remainingLife);
-        if (FindHit(transform.position, direction, step, radius, owner, out RaycastHit hit))
+        if (FindHit(transform.position, direction, step, radius, owner, out RaycastHit hit, out Collider hitCollider))
         {
-            EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
+            EnemyHealth enemy = hitCollider.GetComponentInParent<EnemyHealth>();
 
             if (enemy != null)
                 enemy.TakeDamage(1);
@@ -43,12 +43,18 @@ public class IsometricBullet : MonoBehaviour
     }
     public static bool FindHit(Vector3 origin, Vector3 heading, float distance, float radius, Transform owner, out RaycastHit nearest)
     {
+        return FindHit(origin, heading, distance, radius, owner, out nearest, out _);
+    }
+    public static bool FindHit(Vector3 origin, Vector3 heading, float distance, float radius, Transform owner, out RaycastHit nearest, out Collider hitCollider)
+    {
         nearest = default;
+        hitCollider = null;
         float closest = float.PositiveInfinity;
         bool found = false;
         foreach (Collider overlap in Physics.OverlapSphere(origin, radius, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
             if (owner && overlap.transform.IsChildOf(owner)) continue;
+            hitCollider = overlap;
             nearest.point = origin;
             nearest.normal = -heading;
             return true;
@@ -59,6 +65,7 @@ public class IsometricBullet : MonoBehaviour
             if (hit.distance >= closest) continue;
             closest = hit.distance;
             nearest = hit;
+            hitCollider = hit.collider;
             found = true;
         }
         return found;
@@ -76,3 +83,4 @@ public class IsometricBullet : MonoBehaviour
         Destroy(flash, 0.09f);
     }
 }
+
