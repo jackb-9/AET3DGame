@@ -22,10 +22,16 @@ public class IsometricBullet : MonoBehaviour
     }
     private void FixedUpdate()
     {
+        
         if (!launched) return;
         float step = speed * Mathf.Min(Time.fixedDeltaTime, remainingLife);
         if (FindHit(transform.position, direction, step, radius, owner, out RaycastHit hit))
         {
+            EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
+
+            if (enemy != null)
+                enemy.TakeDamage(1);
+
             ImpactCount++;
             ShowImpact(hit.point, hit.normal, GetComponent<Renderer>().sharedMaterial);
             Destroy(gameObject);

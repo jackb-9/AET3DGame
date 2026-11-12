@@ -68,6 +68,24 @@ public class PlayerController : MonoBehaviour
     [Tooltip("How high the player's collider is when crouching. This is used to slide under objects.")]
     public float crouchColliderHeight = 0.25f;
 
+    [Space]
+    [Header("Dash")]
+    [Tooltip("Enable Control-key dashing for the isometric player.")]
+    public bool enableDash = true;
+    [Min(0.1f)] public float dashDistance = 3.5f;
+    [Min(0.02f)] public float dashDuration = 0.16f;
+    [Tooltip("Minimum time between dash starts, in seconds.")]
+    [Min(0f)] public float dashCooldown = 0.65f;
+    public bool IsDashing => dashTimeRemaining > 0f;
+    private float dashTimeRemaining;
+    private float nextDashTime;
+    private float activeDashSpeed;
+    private float dashEntrySpeed;
+    private float dashEntryDamping;
+    private Vector3 dashDirection;
+    private bool dashAppliedLastStep;
+    private IsometricMouseCombat mouseCombat;
+
     // Camera
     private Camera camera;
 
@@ -142,6 +160,7 @@ public class PlayerController : MonoBehaviour
         instance = this;
 
         camera = FindObjectOfType<Camera>();
+        mouseCombat = GetComponent<IsometricMouseCombat>();
 
         rigidbody = GetComponent<Rigidbody>();
         rigidbody.useGravity = false;
@@ -173,7 +192,13 @@ public class PlayerController : MonoBehaviour
         DetermineMovementState();
         CheckWaterState();
 
-        if (controlEnabled && (isCrouching && !isInWater))
+        bool dashThisStep = controlEnabled && IsDashing;
+        if (!dashThisStep && dashAppliedLastStep) FinishDash();
+        if (dashThisStep)
+        {
+            ApplyDashStep();
+        }
+        else if (controlEnabled && (isCrouching && !isInWater))
         {
             SetFriction(currentMovementState.crouchFriction);
         }
@@ -193,7 +218,7 @@ public class PlayerController : MonoBehaviour
             jumpsSinceGroundTouch = 0;
         }
 
-        if (controlEnabled && jumpQueued)
+        if (controlEnabled && jumpQueued && !dashThisStep)
         {
             if (CanJump() && (Time.time - lastJumpQueueTime) < jumpQueueTime)
             {
@@ -207,9 +232,9 @@ public class PlayerController : MonoBehaviour
         ApplyGravity();
 
         rigidbody.linearVelocity = new Vector3(
-            Mathf.Clamp(rigidbody.linearVelocity.x, -currentMovementState.maxSpeed, currentMovementState.maxSpeed),
+            dashThisStep ? rigidbody.linearVelocity.x : Mathf.Clamp(rigidbody.linearVelocity.x, -currentMovementState.maxSpeed, currentMovementState.maxSpeed),
             Mathf.Clamp(rigidbody.linearVelocity.y, -currentMovementState.maxFallSpeed, maxJumpSpeed),
-            Mathf.Clamp(rigidbody.linearVelocity.z, -currentMovementState.maxSpeed, currentMovementState.maxSpeed)
+            dashThisStep ? rigidbody.linearVelocity.z : Mathf.Clamp(rigidbody.linearVelocity.z, -currentMovementState.maxSpeed, currentMovementState.maxSpeed)
         );
 
         SetAnimatorStates();
@@ -235,10 +260,87 @@ public class PlayerController : MonoBehaviour
             JumpButtonReleased();
         }
 
+        if (useIsometricMouseAim && Application.isFocused && Time.timeScale > 0f &&
+            (Input.GetKeyDown(KeyCode.LeftControl) || Input.GetKeyDown(KeyCode.RightControl)))
+        {
+            Vector3 direction = moveDirection;
+            if (direction.sqrMagnitude < 0.001f)
+            {
+                // Sample the mouse now, so a stationary dash uses this frame's crosshair position.
+                if (camera && mouseCombat && mouseCombat.aimPivot)
+                {
+                    Plane plane = new Plane(Vector3.up, mouseCombat.aimPivot.position);
+                    Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+                    if (plane.Raycast(ray, out float distance))
+                        direction = ray.GetPoint(distance) - mouseCombat.aimPivot.position;
+                }
+                if (direction.sqrMagnitude < 0.001f)
+                    direction = mouseCombat && mouseCombat.aimPivot ? mouseCombat.aimPivot.forward : transform.forward;
+            }
+            TryDash(direction);
+        }
         CheckIfCrouching();
 
         if (!useIsometricMouseAim) DetermineCameraRotation();
     }
+
+    public bool TryDash(Vector3 worldDirection)
+    {
+        if (!enableDash || !useIsometricMouseAim || !controlEnabled || !isActiveAndEnabled ||
+            !rigidbody || rigidbody.isKinematic || Time.timeScale <= 0f || IsDashing || Time.time < nextDashTime)
+            return false;
+        worldDirection.y = 0f;
+        if (worldDirection.sqrMagnitude < 0.001f) return false;
+        if (dashAppliedLastStep) FinishDash();
+        dashDirection = worldDirection.normalized;
+        dashTimeRemaining = Mathf.Max(0.02f, dashDuration);
+        activeDashSpeed = Mathf.Max(0.1f, dashDistance) / dashTimeRemaining;
+        nextDashTime = Time.time + Mathf.Max(dashTimeRemaining, dashCooldown);
+        dashEntrySpeed = new Vector3(rigidbody.linearVelocity.x, 0f, rigidbody.linearVelocity.z).magnitude;
+        dashEntryDamping = rigidbody.linearDamping;
+        jumpQueued = false;
+        CheckIfCrouching();
+        return true;
+    }
+
+    private void ApplyDashStep()
+    {
+        SetFriction(0f);
+        rigidbody.linearDamping = 0f;
+        float stepTime = Mathf.Min(Time.fixedDeltaTime, dashTimeRemaining);
+        float travel = activeDashSpeed * stepTime;
+        bool blocked = false;
+        // Sweep the player's real collision shape, rather than teleporting through geometry.
+        foreach (RaycastHit hit in rigidbody.SweepTestAll(dashDirection, travel + 0.03f, QueryTriggerInteraction.Ignore))
+        {
+            if (Vector3.Dot(hit.normal, dashDirection) >= -0.001f) continue;
+            float available = Mathf.Max(0f, hit.distance - 0.03f);
+            if (available > travel) continue;
+            travel = available;
+            blocked = true;
+        }
+        Vector3 velocity = dashDirection * (travel / Time.fixedDeltaTime);
+        velocity.y = rigidbody.linearVelocity.y;
+        rigidbody.linearVelocity = velocity;
+        dashTimeRemaining = blocked ? 0f : Mathf.Max(0f, dashTimeRemaining - stepTime);
+        dashAppliedLastStep = true;
+    }
+
+    private void FinishDash()
+    {
+        dashTimeRemaining = 0f;
+        if (dashAppliedLastStep && rigidbody)
+        {
+            // Restore ordinary movement momentum instead of sliding at dash speed afterward.
+            Vector3 velocity = Vector3.ClampMagnitude(moveDirection, 1f) * Mathf.Min(dashEntrySpeed, currentMovementState.maxSpeed);
+            velocity.y = rigidbody.linearVelocity.y;
+            rigidbody.linearVelocity = velocity;
+            rigidbody.linearDamping = dashEntryDamping;
+        }
+        dashAppliedLastStep = false;
+    }
+
+    private void OnDisable() { FinishDash(); }
 
     private void SetFriction(float aFriction)
     {
@@ -594,7 +696,7 @@ public class PlayerController : MonoBehaviour
 
     public void CheckIfCrouching()
     {
-        bool crouchPressed = Input.GetButton("Crouch");
+        bool crouchPressed = !IsDashing && Input.GetButton("Crouch");
         if (controlEnabled && allowCrouch && !isCrouching && crouchPressed)
         {
             isCrouching = true;
@@ -621,6 +723,7 @@ public class PlayerController : MonoBehaviour
 
     public void Respawn()
     {
+        FinishDash();
         if (systemVariables.deathParticlePrefab != null)
         {
             GameObject.Instantiate(systemVariables.deathParticlePrefab, transform.position, Quaternion.identity);
@@ -743,6 +846,7 @@ public class PlayerController : MonoBehaviour
         controlEnabled = enable;
         if (!controlEnabled)
         {
+            FinishDash();
             isCrouching = false;
             isJumping = false;
             jumpQueued = false;
