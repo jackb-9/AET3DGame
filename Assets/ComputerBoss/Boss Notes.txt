@@ -1,7 +1,0 @@
-Computer final boss
-Open Assets/Scenes/FinalBoss.unity and press Play. Triple shot is granted automatically at level start and remains active on retry.
-The computer uses its imported Idle, Crawl and Attack clips. It directly follows the player, stops for a 0.6-second attack wind-up, strikes once in front, then recovers. Moving out of range or dashing aside avoids the hit. No navigation grid, phases, summons or projectile attacks were added.
-Boss tuning: select Computer Boss / ComputerMeleeBoss. Max Health is 60, Move Speed 2.6, Attack Range 3.6, Hit Range 3.9, Wind Up 0.6, Attack Duration 1.5 and Cooldown 0.4. A reusable prefab and Animator controller are in this folder.
-Player defeat resets the fight and restores both combatants. Boss defeat loads WinScreen. The far end of the gauntlet item room has a Final Boss Entrance trigger; it requires all four encounters cleared. Build scene order is TitleScreen, Office Gauntlet, FinalBoss, WinScreen.
-Existing sticky-note UI shows boss and player health using the same font and black text. Pause preserves the fight.
-Setup backups and all 21 successful gameplay checks are in Library/ComputerBoss. Tests included real animation movement, melee damage, dodge timing, triple-shot damage, retry, the actual win scene, and the actual gauntlet-to-boss scene transition.

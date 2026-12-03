@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: d3218489a26ae7b4faddb06c00a0ee1c
+guid: cb1e59c8ebb4d9c48949a9caaa268cec
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,13 +110,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Coffee_0
+      name: WinScreen_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1312
-        height: 1199
+        width: 1920
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -125,8 +125,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8100ad1724ab0854aab8ca9ea28831a5
-      internalID: -1053949294
+      spriteID: 56336faf3481db746a2a569d67c3636b
+      internalID: -1960115110
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 506bc7d32f9c4a44c84dc00085591795
+    spriteID: 63d68a7fabcf37543b5be2d4db43eb24
     internalID: 0
     vertices: []
     indices: 
@@ -145,7 +145,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Coffee_0: -1053949294
+      WinScreen_0: -1960115110
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
