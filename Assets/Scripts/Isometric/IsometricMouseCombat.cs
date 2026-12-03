@@ -13,6 +13,11 @@ public class IsometricMouseCombat : MonoBehaviour
     [Min(0.1f)] public float bulletLifetime = 2f;
     [Min(0f)] public float shotInterval = 0.12f;
     [Min(0.01f)] public float bulletRadius = 0.09f;
+    [Header("Triple Shot")]
+    [Range(1f, 30f)] public float tripleShotSpreadAngle = 10f;
+    [SerializeField] private bool tripleShotEnabled;
+    public bool TripleShotEnabled => tripleShotEnabled;
+    public void EnableTripleShot() { tripleShotEnabled = true; }
     [Header("Crosshair")]
     [Tooltip("Drop a PNG or other image here. Leave empty to use the default drawn crosshair.")]
     public Texture2D crosshairImage;
@@ -68,7 +73,19 @@ public class IsometricMouseCombat : MonoBehaviour
     }
     private void Fire(Vector3 direction)
     {
-        if (!bulletPrefab) return;
+        if (!bulletPrefab || !aimPivot || !muzzle || direction.sqrMagnitude < 0.001f) return;
+        direction.Normalize();
+        FireProjectile(direction);
+        if (tripleShotEnabled)
+        {
+            FireProjectile(Quaternion.AngleAxis(-tripleShotSpreadAngle, Vector3.up) * direction);
+            FireProjectile(Quaternion.AngleAxis(tripleShotSpreadAngle, Vector3.up) * direction);
+        }
+        LastShotDirection = direction;
+        ShotsFired++;
+    }
+    private void FireProjectile(Vector3 direction)
+    {
         // Sweep from the player to the muzzle so a barrel inside a wall cannot fire through it.
         Vector3 origin = aimPivot.position;
         origin.y = muzzle.position.y;
@@ -77,18 +94,13 @@ public class IsometricMouseCombat : MonoBehaviour
         float length = barrelReach.magnitude;
         if (length > 0.001f && IsometricBullet.FindHit(origin, barrelReach / length, length, bulletRadius, transform, out RaycastHit hit, out Collider hitCollider))
         {
-            // A target inside the barrel's reach is still a valid shot, rather than an invulnerable obstruction.
             EnemyHealth enemy = hitCollider.GetComponentInParent<EnemyHealth>();
             if (enemy) enemy.TakeDamage(1);
-            LastShotDirection = direction;
-            ShotsFired++;
             IsometricBullet.ShowImpact(hit.point, hit.normal, bulletPrefab.GetComponent<Renderer>().sharedMaterial);
             return;
         }
         IsometricBullet bullet = Instantiate(bulletPrefab, spawn, Quaternion.LookRotation(direction));
         bullet.Launch(direction, bulletSpeed, bulletLifetime, bulletRadius, transform);
-        LastShotDirection = direction;
-        ShotsFired++;
     }
     private void OnGUI()
     {

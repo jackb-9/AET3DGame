@@ -1,8 +1,0 @@
-Muted corporate surfaces
-Created with the built-in image generator.
-
-Final carpet prompt:
-Use case: stylized-concept. Asset type: seamless square flat albedo texture for commercial office carpet in a simple low-poly isometric game. Uniform dark neutral cool charcoal-gray short-loop commercial carpet, average sRGB #50545a. Clearly recognizable carpet: small soft rounded closely packed loop fibers with a restrained fine ribbed weave, like inexpensive clean corporate office broadloom. Simple low-detail stylized material. Visible but low-contrast fibers in three nearby gray tones, matte. Consistent weave direction across the entire image, no alternating squares, no tile grid, no large patterns, no random bright flecks, no photographic microdetail. Between a flat color and realistic textile detail: understated readable fabric surface. Seamlessly repeatable four edges, full-bleed top-down surface swatch, uniform unlit colors, no gradient, shadows, directional lighting, borders, objects, furniture, room or text. Dark gray, not brown, not black. No floral motifs.
-
-Walls reuse Corporate Painted Wall.png with a muted neutral gray tint. Floor uses Simple Charcoal Carpet.png with uniform repeating weave. Applied to 32 floors and 40 walls. Preview and scene backup: Library/CorporateRevision.
-
