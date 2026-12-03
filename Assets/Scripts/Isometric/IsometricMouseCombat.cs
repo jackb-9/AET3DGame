@@ -50,7 +50,7 @@ public class IsometricMouseCombat : MonoBehaviour
         if (!aimCamera || !aimPivot || !muzzle) return;
         // A horizontal plane at muzzle height keeps bullets level and their screen path through the crosshair.
         Ray ray = aimCamera.ScreenPointToRay(Input.mousePosition);
-        Plane plane = new Plane(Vector3.up, new Vector3(0, aimPivot.position.y, 0));
+        Plane plane = new Plane(Vector3.up, new Vector3(0, muzzle.position.y, 0));
         if (!plane.Raycast(ray, out float distance)) return;
         AimPoint = ray.GetPoint(distance);
         Vector3 direction = AimPoint - aimPivot.position;
@@ -60,7 +60,9 @@ public class IsometricMouseCombat : MonoBehaviour
         if (Input.GetMouseButtonDown(0) && Time.time >= nextShot &&
             !(EventSystem.current && EventSystem.current.IsPointerOverGameObject()))
         {
-            Fire(direction.normalized);
+            Vector3 shotDirection = AimPoint - muzzle.position;
+            shotDirection.y = 0f;
+            Fire(shotDirection.sqrMagnitude > 0.001f ? shotDirection.normalized : direction.normalized);
             nextShot = Time.time + shotInterval;
         }
     }
@@ -69,9 +71,11 @@ public class IsometricMouseCombat : MonoBehaviour
         if (!bulletPrefab) return;
         // Sweep from the player to the muzzle so a barrel inside a wall cannot fire through it.
         Vector3 origin = aimPivot.position;
+        origin.y = muzzle.position.y;
         Vector3 spawn = muzzle.position;
-        float length = Vector3.Distance(origin, spawn);
-        if (IsometricBullet.FindHit(origin, direction, length, bulletRadius, transform, out RaycastHit hit, out Collider hitCollider))
+        Vector3 barrelReach = spawn - origin;
+        float length = barrelReach.magnitude;
+        if (length > 0.001f && IsometricBullet.FindHit(origin, barrelReach / length, length, bulletRadius, transform, out RaycastHit hit, out Collider hitCollider))
         {
             // A target inside the barrel's reach is still a valid shot, rather than an invulnerable obstruction.
             EnemyHealth enemy = hitCollider.GetComponentInParent<EnemyHealth>();
@@ -118,5 +122,6 @@ public class IsometricMouseCombat : MonoBehaviour
         GUI.DrawTexture(new Rect(p.x - 1, p.y - 1, 2, 2), white);
     }
 }
+
 
 

@@ -10,6 +10,7 @@ public class PlayerController : MonoBehaviour
     public static PlayerController instance;
     public bool useIsometricMouseAim = false;
     public bool IsControlEnabled => controlEnabled;
+    public bool IsGrounded => IsOnGround();
 
     [Space]
     [Header("Movement")]
@@ -269,7 +270,7 @@ public class PlayerController : MonoBehaviour
                 // Sample the mouse now, so a stationary dash uses this frame's crosshair position.
                 if (camera && mouseCombat && mouseCombat.aimPivot)
                 {
-                    Plane plane = new Plane(Vector3.up, mouseCombat.aimPivot.position);
+                    Plane plane = new Plane(Vector3.up, mouseCombat.muzzle ? mouseCombat.muzzle.position : mouseCombat.aimPivot.position);
                     Ray ray = camera.ScreenPointToRay(Input.mousePosition);
                     if (plane.Raycast(ray, out float distance))
                         direction = ray.GetPoint(distance) - mouseCombat.aimPivot.position;
@@ -465,16 +466,16 @@ public class PlayerController : MonoBehaviour
     {
         Vector3 colliderCenter = collider.transform.TransformPoint(collider.center);
         Vector3 colliderHalfExtents = GetPositiveVector(collider.transform.TransformVector(collider.size * 0.5f));
-        CheckWallStates(colliderHalfExtents);
-        CheckGroundState(colliderHalfExtents);
+        CheckWallStates(colliderCenter, colliderHalfExtents);
+        CheckGroundState(colliderCenter, colliderHalfExtents);
     }
 
-    private void CheckGroundState(Vector3 colliderHalfExtents)
+    private void CheckGroundState(Vector3 colliderCenter, Vector3 colliderHalfExtents)
     {
         bool onGroundLastFrame = isOnGround;
         
         isOnGround = false;
-        foreach(RaycastHit each in Physics.BoxCastAll(transform.position, colliderHalfExtents * 0.9f, Vector3.down, Quaternion.identity, 1f, systemVariables.groundMask, QueryTriggerInteraction.Ignore))
+        foreach(RaycastHit each in Physics.BoxCastAll(colliderCenter, colliderHalfExtents * 0.9f, Vector3.down, Quaternion.identity, 1f, systemVariables.groundMask, QueryTriggerInteraction.Ignore))
         {
             if(each.normal.y > groundSlopeThreshold)
             {
@@ -496,13 +497,13 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void CheckWallStates(Vector3 colliderHalfExtents)
+    private void CheckWallStates(Vector3 colliderCenter, Vector3 colliderHalfExtents)
     {
         bool wasOnWall = onWall;
 
         onWall = false;
         wallDirection = Vector3.zero;
-        foreach(RaycastHit each in Physics.BoxCastAll(transform.position, colliderHalfExtents * 0.99f, moveDirection, Quaternion.identity, 1f, systemVariables.groundMask, QueryTriggerInteraction.Ignore))
+        foreach(RaycastHit each in Physics.BoxCastAll(colliderCenter, colliderHalfExtents * 0.99f, moveDirection, Quaternion.identity, 1f, systemVariables.groundMask, QueryTriggerInteraction.Ignore))
         {
             if(Mathf.Abs(each.normal.z) > wallSlopeThreshold || Mathf.Abs(each.normal.x) > wallSlopeThreshold)
             {
@@ -968,3 +969,5 @@ public class PlayerSystemVariables
     public ParticleSystem rightWallSlideParticle;
     public GameObject deathParticlePrefab;
 }
+
+

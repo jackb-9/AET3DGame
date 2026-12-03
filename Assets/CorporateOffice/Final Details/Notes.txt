@@ -1,0 +1,4 @@
+Solid gauntlet connectors and silver trim
+All five Connecting hall floor / Final hall floor sections now span the same 18-meter depth as the rooms. Existing floor colliders follow the widened geometry; carpet repeats adjusted to retain the same grid size. Glass Walls connector groups, matching Building Below facade sections and Hall front boundary colliders moved to the continuous front edge.
+Gauntlet renderers previously using Brass.mat now use Brushed Silver Trim.mat in this folder. Original brass asset retained. Security door panels, indicators and gameplay references preserved.
+Backup, setup source, floor collision checks and rendered preview are saved under Library/SolidGauntlet.

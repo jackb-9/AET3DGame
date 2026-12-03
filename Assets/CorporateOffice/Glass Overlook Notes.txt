@@ -1,0 +1,9 @@
+Striped walls and glass overlook
+Wallpaper generated with the built-in image generator.
+Final wallpaper prompt:
+Seamless tileable square albedo texture for modern corporate office wallpaper in a simple low-poly game. Match a muted cool greige-gray office wall palette: base sRGB #a09e98, stripes #898a87. ONLY simple clean vertical stripes running perfectly straight continuously from the very top edge to the very bottom edge. Twelve evenly spaced narrow vertical accent stripes, each a subtle pair of fine parallel lines, wide plain background spaces between stripe pairs. Low contrast, restrained professional wallcovering, matte uniform flat colors, no texture grain. Absolutely no horizontal lines, no rectangles, no geometric motifs other than vertical stripes, no flowers, no retro ornament. Full bleed swatch, seamless on all edges. No perspective, no shadows, no gradient, no objects, no room, no text.
+
+Carpet squares reduced from approximately 3m to 2.5m by increasing texture repeat 20%. Carpet color and 256px texture import retained. Walls use Corporate Vertical Stripes.png at 256px.
+
+Scene addition: Glass Overlook and Building Exterior. Glass rails on camera-facing exposed tutorial edges and all gauntlet front room/hall boundaries; original gauntlet collision boundaries preserved. Eight apron floor renderers outside the sealed gauntlet boundaries hidden to reveal the building facade; their original objects and colliders retained. Combined facade, windows, rail frames, lower podium, and distant street/roof silhouettes. Seven combined scenery renderers. Exterior pieces have no gameplay scripts. New glass barriers have BoxColliders. Building facades descend to y=-49. Scene backup, preview renders and successful play check report in Library/GlassOverlook.
+

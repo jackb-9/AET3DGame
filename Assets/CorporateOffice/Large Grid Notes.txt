@@ -1,0 +1,12 @@
+Large-grid corporate office finish
+Generated with the built-in image generator.
+
+Carpet prompt:
+Seamless tileable square flat albedo texture for a low-poly office game. Four LARGE dark charcoal carpet tiles in an exact 2 by 2 grid. Average background sRGB #282c32, adjacent squares very subtly alternating #2e3238. Thin straight subtle dark seam at the center horizontal and center vertical, with half-width seams on all four image edges so it repeats seamlessly. Each square has a simple soft short-loop carpet weave, alternating weave direction per square, restrained low contrast and deliberately low detail, visibly fabric but without individual realistic fibers. Large plain squares dominate. No small checkerboard, no extra grid divisions, no bright flecks, no complex pattern, no grunge, no shadows, no directional lighting, no perspective, no scene, no text. Full-bleed flat top-down material swatch. Game-ready quiet dark office carpet, only four squares.
+
+Wall prompt:
+Seamless tileable square flat albedo texture for walls of a clean modern corporate office in a simple low-poly game. Muted cool greige gray background sRGB #a09e98 with a restrained contemporary geometric wallpaper design: a spacious regular grid of large thin-line rectangular outlines, with a small offset double-line corner detail on each rectangle. Just 3 rectangles across by 3 down, ample plain space inside every rectangle. Lines low contrast gray sRGB #898a87, very thin, flat clean screen-printed corporate wallcovering. No flowers, no damask, no diamonds, no vintage ornament, no yellow, no brown, no haunting, no rough plaster, no texture noise. Even unlit color, seamless opposite edges, no gradients, no shadows or lighting, no room, no perspective, no objects or text. Professional understated geometric decoration that reads from an isometric game camera without dominating.
+
+Applied: 32 floor sections, 40 wall sections. Carpet squares approximately 3 world meters. Both textures imported at 256x256 with mipmaps and 4x anisotropic filtering. URP Simple Lit materials, no normal maps, no specular highlights; shared material variants with GPU instancing enabled. Grid enlargement is visual; smaller texture import resolution and simpler shader reduce resource use. No frame-rate benchmark performed.
+Backup and previews: Library/GridOffice.
+

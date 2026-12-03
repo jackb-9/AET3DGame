@@ -1,0 +1,14 @@
+Tall glass and exterior revision
+Carpet grid reduced by another 10 percent, approximately 2.025-meter squares.
+Glass was rebuilt from the current visible floor bounds, preserving the user's deleted overhang surfaces and floor transforms. Front glazing is 24 meters tall, clear with a light 4.5 percent tint. Glass panels use local pivots and separate BoxColliders. The unnecessary mid-height transoms were removed, and glazing/frame shadows disabled for gameplay readability.
+
+Scene hierarchy:
+Office Exterior
+  Glass Walls: named floor-edge sections, each containing individually editable panels.
+  Building Below: Tutorial Wing, Gauntlet Wing, Lower Podium and Foundation.
+  City: Street and Skyline, with each distant building individually grouped.
+
+Each facade section has its pivot at its own floor edge and local child meshes for structure, windows and bands. Generated mesh assets are in CorporateOffice/Exterior V2/Meshes, materials in Exterior V2/Materials. The earlier world-origin batches were removed from the scene. Existing level/encounter collision and door references retained.
+
+Backup includes the user's unsaved floor edits: Library/TallGlassRevision/Before Rebuild.unity.
+Ten final play checks passed; see Checks.txt. Final gameplay preview: Gameplay.png.

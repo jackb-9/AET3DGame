@@ -1,0 +1,11 @@
+Retro office surfaces
+Generated with the built-in image tool.
+
+Wallpaper prompt:
+Use case: stylized-concept. Asset type: seamless tileable square albedo game texture, flat full-bleed swatch. Create simple retro 1970s office wallpaper, Backrooms inspired: muted medium-dark mustard ochre beige paper with a quiet olive-brown repeating geometric motif of slender interlocking elongated diamonds and small stylized four-petal shapes. Restrained two-tone palette, background around sRGB #978661 with motif #80704f. Exactly regular small repeating pattern in aligned vertical rows, 6 motifs across and 6 tall. Clean flat printed colors, low contrast, broad simple shapes, almost no grain or microdetail. Perfectly even unlit illumination, straight-on, seamless opposite edges, no gradient, no shadow, no perspective, no room, no object, no baseboard, no text, no damage, no stains. Intended for large expanses of wall in a stylized isometric low-poly office game, readable low frequency texture, not photorealistic.
+
+Carpet prompt:
+Use case: stylized-concept. Asset type: seamless tileable square albedo texture for broad floor surfaces in a low-poly isometric office game. Simple dark brown-gray commercial carpet, average color sRGB #514b40, muted warm charcoal taupe. Almost flat solid color with a tiny amount of softly blurred low-contrast mottling, very restrained broad suggestion of short carpet fibers, no individually resolved threads or weave lines. Deliberately low detail, quiet flat game art. No tile grid, no seams, no bright flecks, no linear weave pattern, no stripes. Perfectly even illumination, seamless opposite edges, flat full bleed top-down material swatch, no directional lighting or shadows, no gradient, no perspective, no objects, no room, no text, no photo realism. Should look like simple inexpensive carpet in a retro mustard-wallpaper office, not stone or concrete.
+
+Applied to 32 floor sections and 40 wall sections in Office Gauntlet. Carpet import 128px; wallpaper import 512px. Matte materials. Scene backup in Library/RetroOffice.
+
